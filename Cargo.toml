@@ -1,0 +1,22 @@
+[package]
+name = "laravel-rust-unix-domain-sockets"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Serve a Laravel for Rust application on a unix domain socket behind a reverse proxy such as nginx or Caddy."
+license = "MIT"
+readme = "README.md"
+keywords = ["laravel", "unix-socket", "nginx", "caddy", "proxy"]
+categories = ["web-programming::http-server", "network-programming"]
+repository = "https://github.com/adrum/laravel-rust-unix-domain-sockets"
+
+[lib]
+name = "unix_socket"
+path = "src/lib.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "signal", "sync", "time"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
