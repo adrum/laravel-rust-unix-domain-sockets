@@ -10,7 +10,7 @@ When a reverse proxy such as nginx or Caddy runs on the same machine as the appl
 - **File permissions decide who connects.** Only users the socket's permissions allow can reach the application. Nothing on the network can, even by mistake.
 - **Less overhead.** A socket skips the TCP stack.
 
-Laravel for Rust 0.3 serves on TCP only. This crate adds the socket without changing how the framework serves.
+Laravel for Rust 0.4 serves on TCP only. This crate adds the socket without changing how the framework serves.
 
 ## Install
 
@@ -55,7 +55,7 @@ Server running at `http://127.0.0.1:52817`. Press Ctrl+C to stop.
 
 ## How it works
 
-Laravel for Rust 0.3 listens on TCP only, and what makes its server correct, such as ticks, `SERVER_MAX_CONNECTIONS`, `SERVER_IDLE_TIMEOUT` and the graceful shutdown that gives requests `SERVER_SHUTDOWN_TIMEOUT` to finish, isn't public. Rather than serve the application itself and lose those, the crate:
+Laravel for Rust 0.4 listens on TCP only, and what makes its server correct, such as ticks, `SERVER_MAX_CONNECTIONS`, `SERVER_IDLE_TIMEOUT` and the graceful shutdown that gives requests `SERVER_SHUTDOWN_TIMEOUT` to finish, isn't public. Rather than serve the application itself and lose those, the crate:
 
 1. Picks a free port on `127.0.0.1` and points the framework's server at it through `with_config`.
 2. Listens on `SERVER_SOCKET` and copies each connection to that port and back, byte for byte, so streaming responses, uploads and keep-alive work as they do over TCP. The copying runs on a thread and a small Tokio runtime of its own, since the framework builds its runtime inside `run`.
