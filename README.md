@@ -201,7 +201,7 @@ Unix-like systems only: Linux, macOS and the BSDs. The crate builds everywhere, 
 
 ## Versions
 
-The minor version follows the Laravel for Rust minor it supports: 0.3 is for `laravel-rust` 0.3.
+The minor version follows the Laravel for Rust minor it supports: 0.4 is for `laravel-rust` 0.4.
 
 ## License
 
